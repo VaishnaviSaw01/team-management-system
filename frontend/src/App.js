@@ -23,12 +23,12 @@ function App() {
   }, []);
 
   const fetchProjects = async () => {
-    const res = await axios.get("http://localhost:5000/api/projects");
+    const res = await axios.get("https://taskmanager-backend-v2q1.onrender.com/api/projects");
     setProjects(res.data);
   };
 
   const fetchTasks = async () => {
-    const res = await axios.get("http://localhost:5000/api/tasks");
+    const res = await axios.get("https://taskmanager-backend-v2q1.onrender.com/api/tasks");
     setTasks(res.data);
   };
 
@@ -36,7 +36,7 @@ function App() {
 
     if (!projectTitle) return;
 
-    await axios.post("http://localhost:5000/api/projects", {
+    await axios.post("https://taskmanager-backend-v2q1.onrender.com/api/projects", {
       title: projectTitle,
       description: projectDesc,
     });
@@ -54,7 +54,7 @@ function App() {
       return;
     }
 
-    await axios.post("http://localhost:5000/api/tasks", {
+    await axios.post("https://taskmanager-backend-v2q1.onrender.com/api/tasks", {
       title: taskTitle,
       projectId: selectedProject,
     });
@@ -72,7 +72,7 @@ function App() {
         : "Pending";
 
     await axios.put(
-      `http://localhost:5000/api/tasks/${id}`,
+      `https://taskmanager-backend-v2q1.onrender.com/api/tasks/${id}`,
       {
         status: newStatus,
       }
@@ -84,7 +84,7 @@ function App() {
   const deleteTask = async (id) => {
 
     await axios.delete(
-      `http://localhost:5000/api/tasks/${id}`
+      `https://taskmanager-backend-v2q1.onrender.com/api/tasks/${id}`
     );
 
     fetchTasks();
