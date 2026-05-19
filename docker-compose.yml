@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ./backend:/app
+
+    environment:
+      - MONGO_URI=mongodb://admin:admin123@ac-ymgi3nz-shard-00-00.vcxgkvl.mongodb.net:27017,ac-ymgi3nz-shard-00-01.vcxgkvl.mongodb.net:27017,ac-ymgi3nz-shard-00-02.vcxgkvl.mongodb.net:27017/teamdb?ssl=true&replicaSet=atlas-13obd6-shard-0&authSource=admin&appName=team-management-db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./frontend:/app
