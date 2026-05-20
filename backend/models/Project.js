@@ -1,6 +1,28 @@
 const mongoose = require("mongoose");
 
-module.exports = mongoose.model("Project", {
-    title:String,
-    description:String
-});
+const projectSchema =
+  new mongoose.Schema({
+
+    name: {
+      type: String,
+      required: true,
+    },
+
+    description: {
+      type: String,
+      default: "",
+    },
+
+    userId: {
+      type:
+        mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
+
+  });
+
+module.exports =
+  mongoose.model(
+    "Project",
+    projectSchema
+  );

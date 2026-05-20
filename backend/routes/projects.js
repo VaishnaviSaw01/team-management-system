@@ -1,14 +1,78 @@
-const router = require("express").Router();
-const Project = require("../models/Project");
+const router =
+  require("express").Router();
 
-router.post("/", async(req,res)=>{
-    const project = await Project.create(req.body);
-    res.json(project);
-});
+const Project =
+  require("../models/Project");
 
-router.get("/", async(req,res)=>{
-    const projects = await Project.find();
-    res.json(projects);
-});
+const auth =
+  require("../middleware/authMiddleware");
+
+
+// CREATE PROJECT
+
+router.post(
+  "/",
+  auth,
+  async (req, res) => {
+
+    try {
+
+      const project =
+        await Project.create({
+
+          name:
+            req.body.name,
+
+          description:
+            req.body.description,
+
+          userId:
+            req.user.id,
+
+        });
+
+      res.json(project);
+
+    } catch (err) {
+
+      res.status(500).json({
+        error: err.message,
+      });
+
+    }
+
+  }
+);
+
+
+// GET PROJECTS
+
+router.get(
+  "/",
+  auth,
+  async (req, res) => {
+
+    try {
+
+      const projects =
+        await Project.find({
+
+          userId:
+            req.user.id,
+
+        });
+
+      res.json(projects);
+
+    } catch (err) {
+
+      res.status(500).json({
+        error: err.message,
+      });
+
+    }
+
+  }
+);
 
 module.exports = router;

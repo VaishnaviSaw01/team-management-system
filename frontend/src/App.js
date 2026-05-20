@@ -1,331 +1,774 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
 import "./App.css";
+
+import axios from "axios";
+
+import {
+  useEffect,
+  useState,
+} from "react";
 
 function App() {
 
-  const [projects, setProjects] = useState([]);
-  const [tasks, setTasks] = useState([]);
+  const API =
+    "https://taskmanager-backend-v2q1.onrender.com";
 
-  const [projectTitle, setProjectTitle] = useState("");
-  const [projectDesc, setProjectDesc] = useState("");
 
-  const [taskTitle, setTaskTitle] = useState("");
-  const [selectedProject, setSelectedProject] = useState("");
+  const token =
+    localStorage.getItem("token");
 
-  const [activeTab, setActiveTab] = useState("dashboard");
 
-  const [currentProject, setCurrentProject] = useState(null);
+  // AUTH
 
-  useEffect(() => {
-    fetchProjects();
-    fetchTasks();
-  }, []);
+  const [isLogin, setIsLogin] =
+    useState(true);
 
-  const fetchProjects = async () => {
-    const res = await axios.get("https://taskmanager-backend-v2q1.onrender.com/api/projects");
-    setProjects(res.data);
+  const [name, setName] =
+    useState("");
+
+  const [email, setEmail] =
+    useState("");
+
+  const [password, setPassword] =
+    useState("");
+
+
+  // NAVIGATION
+
+  const [activeTab, setActiveTab] =
+    useState("dashboard");
+
+
+  // PROJECTS
+
+  const [projects, setProjects] =
+    useState([]);
+
+  const [projectName,
+    setProjectName
+  ] = useState("");
+
+  const [projectDescription,
+    setProjectDescription
+  ] = useState("");
+
+
+  // TASKS
+
+  const [tasks, setTasks] =
+    useState([]);
+
+  const [taskTitle,
+    setTaskTitle
+  ] = useState("");
+
+  const [selectedProject,
+    setSelectedProject
+  ] = useState("");
+
+
+  const config = {
+    headers: {
+      Authorization: token,
+    },
   };
 
-  const fetchTasks = async () => {
-    const res = await axios.get("https://taskmanager-backend-v2q1.onrender.com/api/tasks");
-    setTasks(res.data);
-  };
 
-  const createProject = async () => {
+  // REGISTER
 
-    if (!projectTitle) return;
+  const registerUser =
+    async () => {
 
-    await axios.post("https://taskmanager-backend-v2q1.onrender.com/api/projects", {
-      title: projectTitle,
-      description: projectDesc,
-    });
+    try {
 
-    setProjectTitle("");
-    setProjectDesc("");
+      await axios.post(
+        `${API}/api/auth/register`,
+        {
+          name,
+          email,
+          password,
+        }
+      );
 
-    fetchProjects();
-  };
+      alert("Registered");
 
-  const createTask = async () => {
+      setIsLogin(true);
 
-    if (!taskTitle || !selectedProject) {
-      alert("Select project first");
-      return;
+    } catch {
+
+      alert("Registration failed");
+
     }
 
-    await axios.post("https://taskmanager-backend-v2q1.onrender.com/api/tasks", {
-      title: taskTitle,
-      projectId: selectedProject,
-    });
-
-    setTaskTitle("");
-
-    fetchTasks();
   };
 
-  const updateStatus = async (id, current) => {
 
-    const newStatus =
-      current === "Pending"
-        ? "Completed"
-        : "Pending";
+  // LOGIN
+
+  const loginUser =
+    async () => {
+
+    try {
+
+      const res =
+        await axios.post(
+          `${API}/api/auth/login`,
+          {
+            email,
+            password,
+          }
+        );
+
+      localStorage.setItem(
+        "token",
+        res.data.token
+      );
+
+      window.location.reload();
+
+    } catch {
+
+      alert("Login failed");
+
+    }
+
+  };
+
+
+  // LOGOUT
+
+  const logout = () => {
+
+    localStorage.removeItem(
+      "token"
+    );
+
+    window.location.reload();
+
+  };
+
+
+  // FETCH PROJECTS
+
+  const fetchProjects =
+    async () => {
+
+    try {
+
+      const res =
+        await axios.get(
+          `${API}/api/projects`,
+          config
+        );
+
+      setProjects(res.data);
+
+    } catch (err) {
+
+      console.log(err);
+
+    }
+
+  };
+
+
+  // FETCH TASKS
+
+  const fetchTasks =
+    async () => {
+
+    try {
+
+      const res =
+        await axios.get(
+          `${API}/api/tasks`,
+          config
+        );
+
+      setTasks(res.data);
+
+    } catch (err) {
+
+      console.log(err);
+
+    }
+
+  };
+
+
+  useEffect(() => {
+
+    if (token) {
+
+      fetchProjects();
+
+      fetchTasks();
+
+    }
+
+  }, []);
+
+
+  // CREATE PROJECT
+
+  const createProject =
+    async () => {
+
+    try {
+
+      await axios.post(
+
+        `${API}/api/projects`,
+
+        {
+          name: projectName,
+          description:
+            projectDescription,
+        },
+
+        config
+
+      );
+
+      setProjectName("");
+
+      setProjectDescription("");
+
+      fetchProjects();
+
+    } catch {
+
+      alert("Project failed");
+
+    }
+
+  };
+
+
+  // CREATE TASK
+
+  const createTask =
+    async () => {
+
+    try {
+
+      await axios.post(
+
+        `${API}/api/tasks`,
+
+        {
+          title: taskTitle,
+          projectId:
+            selectedProject,
+        },
+
+        config
+
+      );
+
+      setTaskTitle("");
+
+      fetchTasks();
+
+    } catch {
+
+      alert("Task failed");
+
+    }
+
+  };
+
+
+  // COMPLETE TASK
+
+  const completeTask =
+    async (task) => {
 
     await axios.put(
-      `https://taskmanager-backend-v2q1.onrender.com/api/tasks/${id}`,
+
+      `${API}/api/tasks/${task._id}`,
+
       {
-        status: newStatus,
-      }
+        ...task,
+        status: "Completed",
+      },
+
+      config
+
     );
 
     fetchTasks();
+
   };
 
-  const deleteTask = async (id) => {
+
+  // DELETE TASK
+
+  const deleteTask =
+    async (id) => {
 
     await axios.delete(
-      `https://taskmanager-backend-v2q1.onrender.com/api/tasks/${id}`
+
+      `${API}/api/tasks/${id}`,
+
+      config
+
     );
 
     fetchTasks();
+
   };
 
-  return (
 
-    <div className="app">
 
-      <div className="sidebar">
+  // LOGIN PAGE
 
-        <h2>TaskFlow</h2>
+  if (!token) {
 
-        <div className="menu">
+    return (
+
+      <div className="auth-container">
+
+        <div className="auth-box">
+
+          <h1 className="auth-title">
+            TeamFlow
+          </h1>
+
+          <h2>
+            {
+              isLogin
+              ? "Login"
+              : "Register"
+            }
+          </h2>
+
+
+          {!isLogin && (
+
+            <input
+              placeholder="Name"
+              value={name}
+              onChange={(e)=>
+                setName(
+                  e.target.value
+                )
+              }
+            />
+
+          )}
+
+
+          <input
+            placeholder="Email"
+            value={email}
+            onChange={(e)=>
+              setEmail(
+                e.target.value
+              )
+            }
+          />
+
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e)=>
+              setPassword(
+                e.target.value
+              )
+            }
+          />
+
+
+          <button
+            onClick={
+              isLogin
+              ? loginUser
+              : registerUser
+            }
+          >
+
+            {
+              isLogin
+              ? "Login"
+              : "Register"
+            }
+
+          </button>
+
 
           <p
-            className={activeTab === "dashboard" ? "active" : ""}
-            onClick={() => setActiveTab("dashboard")}
+            className="switch-auth"
+            onClick={()=>
+              setIsLogin(
+                !isLogin
+              )
+            }
           >
-            Dashboard
-          </p>
 
-          <p
-            className={activeTab === "projects" ? "active" : ""}
-            onClick={() => setActiveTab("projects")}
-          >
-            Projects
-          </p>
+            {
+              isLogin
+              ? "Create account"
+              : "Already have account?"
+            }
 
-          <p
-            className={activeTab === "tasks" ? "active" : ""}
-            onClick={() => setActiveTab("tasks")}
-          >
-            Tasks
           </p>
 
         </div>
 
       </div>
 
-      <div className="main">
+    );
 
-        <div className="header">
-          <h1>Team Project Dashboard</h1>
-        </div>
+  }
 
-        {/* DASHBOARD */}
 
-        {activeTab === "dashboard" && (
 
-          <>
+  return (
 
-            <div className="stats">
+    <div className="dashboard">
 
-              <div className="stat-card">
-                <h2>{projects.length}</h2>
-                <p>Total Projects</p>
-              </div>
 
-              <div className="stat-card">
-                <h2>{tasks.length}</h2>
-                <p>Total Tasks</p>
-              </div>
+      {/* SIDEBAR */}
 
-            </div>
+      <div className="sidebar">
 
-            <div className="forms">
+        <div>
 
-              <div className="card">
+          <h1 className="logo">
+            TeamFlow
+          </h1>
 
-                <h2>Create Project</h2>
 
-                <input
-                  placeholder="Project Name"
-                  value={projectTitle}
-                  onChange={(e) =>
-                    setProjectTitle(e.target.value)
-                  }
-                />
+          <div className="nav-links">
 
-                <textarea
-                  placeholder="Description"
-                  value={projectDesc}
-                  onChange={(e) =>
-                    setProjectDesc(e.target.value)
-                  }
-                />
+            <button
+              onClick={()=>
+                setActiveTab(
+                  "dashboard"
+                )
+              }
+            >
+              Dashboard
+            </button>
 
-                <button onClick={createProject}>
-                  Add Project
-                </button>
 
-              </div>
+            <button
+              onClick={()=>
+                setActiveTab(
+                  "projects"
+                )
+              }
+            >
+              Projects
+            </button>
 
-              <div className="card">
 
-                <h2>Create Task</h2>
-
-                <input
-                  placeholder="Task Name"
-                  value={taskTitle}
-                  onChange={(e) =>
-                    setTaskTitle(e.target.value)
-                  }
-                />
-
-                <select
-                  value={selectedProject}
-                  onChange={(e) =>
-                    setSelectedProject(e.target.value)
-                  }
-                >
-
-                  <option value="">
-                    Select Project
-                  </option>
-
-                  {projects.map((p) => (
-                    <option key={p._id} value={p._id}>
-                      {p.title}
-                    </option>
-                  ))}
-
-                </select>
-
-                <button onClick={createTask}>
-                  Add Task
-                </button>
-
-              </div>
-
-            </div>
-
-          </>
-
-        )}
-
-        {/* PROJECTS */}
-
-        {activeTab === "projects" && (
-
-          <div className="projects-grid">
-
-            {projects.map((project) => (
-
-              <div
-                className="project-card"
-                key={project._id}
-                onClick={() =>
-                  setCurrentProject(project)
-                }
-              >
-
-                <h2>{project.title}</h2>
-
-                <p>{project.description}</p>
-
-                <p>
-                  Tasks:
-                  {
-                    tasks.filter(
-                      (t) =>
-                        t.projectId === project._id
-                    ).length
-                  }
-                </p>
-
-              </div>
-
-            ))}
+            <button
+              onClick={()=>
+                setActiveTab(
+                  "tasks"
+                )
+              }
+            >
+              Tasks
+            </button>
 
           </div>
 
+        </div>
+
+
+        <button
+          className="logout-btn"
+          onClick={logout}
+        >
+          Logout
+        </button>
+
+      </div>
+
+
+
+      {/* MAIN */}
+
+      <div className="main-content">
+
+
+        {/* DASHBOARD */}
+
+        {activeTab ===
+          "dashboard" && (
+
+        <>
+
+          <h1 className="page-title">
+            Dashboard
+          </h1>
+
+
+          <div className="top-cards">
+
+            <div className="card">
+              <h2>
+                {projects.length}
+              </h2>
+              <p>Projects</p>
+            </div>
+
+
+            <div className="card">
+              <h2>
+                {tasks.length}
+              </h2>
+              <p>Tasks</p>
+            </div>
+
+
+            <div className="card">
+              <h2>
+
+                {
+                  tasks.filter(
+                    (t)=>
+                      t.status ===
+                      "Completed"
+                  ).length
+                }
+
+              </h2>
+
+              <p>Completed</p>
+
+            </div>
+
+          </div>
+
+
+          <div className="forms">
+
+
+            {/* PROJECT */}
+
+            <div className="form-box">
+
+              <h3>
+                Create Project
+              </h3>
+
+              <input
+                placeholder="Project Name"
+                value={projectName}
+                onChange={(e)=>
+                  setProjectName(
+                    e.target.value
+                  )
+                }
+              />
+
+
+              <textarea
+                placeholder="Description"
+                value={
+                  projectDescription
+                }
+                onChange={(e)=>
+                  setProjectDescription(
+                    e.target.value
+                  )
+                }
+              />
+
+              <button
+                onClick={
+                  createProject
+                }
+              >
+                Add Project
+              </button>
+
+            </div>
+
+
+
+            {/* TASK */}
+
+            <div className="form-box">
+
+              <h3>
+                Create Task
+              </h3>
+
+              <input
+                placeholder="Task Title"
+                value={taskTitle}
+                onChange={(e)=>
+                  setTaskTitle(
+                    e.target.value
+                  )
+                }
+              />
+
+
+              <select
+                value={
+                  selectedProject
+                }
+                onChange={(e)=>
+                  setSelectedProject(
+                    e.target.value
+                  )
+                }
+              >
+
+                <option value="">
+                  Select Project
+                </option>
+
+                {projects.map(
+                  (project)=>(
+                  <option
+                    value={
+                      project._id
+                    }
+                  >
+                    {project.name}
+                  </option>
+                ))}
+
+              </select>
+
+
+              <button
+                onClick={createTask}
+              >
+                Add Task
+              </button>
+
+            </div>
+
+          </div>
+
+        </>
+
         )}
 
-        {/* TASKS */}
 
-        {activeTab === "tasks" && (
 
-          <div className="card">
+        {/* PROJECTS */}
 
-            <h2>All Tasks</h2>
+        {activeTab ===
+          "projects" && (
 
-            {tasks.map((task) => {
+        <div>
 
-              const project = projects.find(
-                (p) => p._id === task.projectId
-              );
+          <h1 className="page-title">
+            Projects
+          </h1>
+
+
+          <div className="projects-grid">
+
+            {projects.map(
+              (project)=>{
+
+              const projectTasks =
+                tasks.filter(
+                  (task)=>
+
+                    String(
+                      task.projectId
+                    )
+
+                    ===
+
+                    String(
+                      project._id
+                    )
+
+                );
 
               return (
 
-                <div
-                  className="task-item"
-                  key={task._id}
-                >
+                <div className="project-card">
 
-                  <div>
+                  <h2>
+                    {project.name}
+                  </h2>
 
-                    <h3>{task.title}</h3>
+                  <p>
+                    {
+                      project.description
+                    }
+                  </p>
 
-                    <p>
-                      Project:
-                      {" "}
-                      {project
-                        ? project.title
-                        : "No Project"}
-                    </p>
 
-                    <span
-                      className={
-                        task.status === "Completed"
-                          ? "completed"
-                          : "pending"
-                      }
-                    >
-                      {task.status}
-                    </span>
+                  <div className="task-list">
 
-                  </div>
+                    {projectTasks.map(
+                      (task)=>(
 
-                  <div className="task-buttons">
+                      <div className="task-card">
 
-                    <button
-                      onClick={() =>
-                        updateStatus(
-                          task._id,
-                          task.status
-                        )
-                      }
-                    >
-                      Update
-                    </button>
+                        <div className="task-top">
 
-                    <button
-                      className="delete"
-                      onClick={() =>
-                        deleteTask(task._id)
-                      }
-                    >
-                      Delete
-                    </button>
+                          <h4>
+                            {task.title}
+                          </h4>
+
+                          <span
+                            className={
+                              task.status ===
+                              "Completed"
+
+                              ?
+
+                              "completed-badge"
+
+                              :
+
+                              "pending-badge"
+                            }
+                          >
+
+                            {task.status}
+
+                          </span>
+
+                        </div>
+
+
+                        <div className="task-actions">
+
+                          <button
+                            className="complete-btn"
+                            onClick={()=>
+                              completeTask(
+                                task
+                              )
+                            }
+                          >
+                            Complete
+                          </button>
+
+
+                          <button
+                            className="delete-btn"
+                            onClick={()=>
+                              deleteTask(
+                                task._id
+                              )
+                            }
+                          >
+                            Delete
+                          </button>
+
+                        </div>
+
+                      </div>
+
+                    ))}
 
                   </div>
 
@@ -337,64 +780,83 @@ function App() {
 
           </div>
 
+        </div>
+
         )}
 
-        {/* PROJECT DETAIL */}
 
-        {currentProject && (
 
-          <div className="project-detail">
+        {/* TASKS */}
 
-            <h2>
-              {currentProject.title}
-            </h2>
+        {activeTab ===
+          "tasks" && (
 
-            <p>
-              {currentProject.description}
-            </p>
+        <div>
 
-            <h3>Project Tasks</h3>
+          <h1 className="page-title">
+            Tasks
+          </h1>
 
-            {tasks
-              .filter(
-                (t) =>
-                  t.projectId === currentProject._id
-              )
-              .map((task) => (
 
-                <div
-                  className="task-item"
-                  key={task._id}
-                >
+          <div className="tasks-grid">
 
-                  <div>
+            {tasks.map((task)=>(
 
-                    <h4>{task.title}</h4>
+              <div className="task-card large-task-card">
 
-                    <span
-                      className={
-                        task.status === "Completed"
-                          ? "completed"
-                          : "pending"
-                      }
-                    >
-                      {task.status}
-                    </span>
+                <h3>
+                  {task.title}
+                </h3>
 
-                  </div>
+                <p>
+                  Status:
+                  {task.status}
+                </p>
+
+
+                <div className="task-actions">
+
+                  <button
+                    className="complete-btn"
+                    onClick={()=>
+                      completeTask(
+                        task
+                      )
+                    }
+                  >
+                    Complete
+                  </button>
+
+
+                  <button
+                    className="delete-btn"
+                    onClick={()=>
+                      deleteTask(
+                        task._id
+                      )
+                    }
+                  >
+                    Delete
+                  </button>
 
                 </div>
 
-              ))}
+              </div>
+
+            ))}
 
           </div>
+
+        </div>
 
         )}
 
       </div>
 
     </div>
+
   );
+
 }
 
 export default App;

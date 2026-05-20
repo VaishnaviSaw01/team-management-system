@@ -1,150 +1,727 @@
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: Arial, sans-serif;
-  background: #f3f4f6;
+  background: #eef2ff;
+  color: #111827;
 }
 
-.app {
+
+
+/* AUTH PAGE */
+
+.auth-container {
+  height: 100vh;
   display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1e3a8a
+    );
 }
 
-.sidebar {
-  width: 220px;
-  min-height: 100vh;
-  background: #111827;
-  color: white;
-  padding: 20px;
+.auth-box {
+  width: 380px;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.2);
 }
 
-.sidebar h2 {
-  margin-bottom: 40px;
+.auth-title {
+  font-size: 34px;
+  font-weight: bold;
+  color: #2563eb;
+  text-align: center;
 }
 
-.menu p {
-  margin: 20px 0;
-  cursor: pointer;
+.auth-subtitle {
+  text-align: center;
+  margin-top: 8px;
+  color: #6b7280;
+  margin-bottom: 30px;
 }
 
-.main {
-  flex: 1;
-  padding: 30px;
-}
-
-.header {
+.auth-box h2 {
   margin-bottom: 20px;
 }
 
-.stats {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 30px;
-}
-
-.stat-card {
-  background: white;
-  padding: 20px;
+.auth-box input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
   border-radius: 12px;
-  width: 200px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border: 1px solid #d1d5db;
+  font-size: 15px;
 }
 
-.forms {
+.auth-box button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-box button:hover {
+  background: #1e40af;
+}
+
+.switch-auth {
+  margin-top: 20px;
+  text-align: center;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+
+
+/* MAIN LAYOUT */
+
+.dashboard {
   display: flex;
-  gap: 20px;
-  margin-bottom: 30px;
+  min-height: 100vh;
+}
+
+
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background:
+    linear-gradient(
+      180deg,
+      #111827,
+      #1e3a8a
+    );
+
+  color: white;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 30px;
+  margin-bottom: 40px;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-links button:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateX(5px);
+}
+
+.logout-btn {
+  background: crimson;
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+
+
+/* MAIN CONTENT */
+
+.main-content {
+  flex: 1;
+  padding: 35px;
+  overflow-x: hidden;
+}
+
+.page-title {
+  margin-bottom: 28px;
+  font-size: 30px;
+}
+
+
+/* TOP DASHBOARD CARDS */
+
+.top-cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px,1fr));
+
+  gap: 24px;
+
+  margin-bottom: 35px;
 }
 
 .card {
   background: white;
-  padding: 20px;
-  border-radius: 12px;
-  flex: 1;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 28px;
+  border-radius: 22px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+  transition: 0.3s;
 }
 
-input,
-textarea,
-select {
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  font-size: 34px;
+  color: #2563eb;
+}
+
+.card p {
+  margin-top: 10px;
+  color: #6b7280;
+}
+
+
+
+/* FORMS */
+
+.forms {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(320px,1fr));
+
+  gap: 24px;
+
+  margin-bottom: 40px;
+}
+
+.form-box {
+  background: white;
+
+  padding: 28px;
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+  transition: 0.3s;
+}
+
+.form-box:hover {
+  transform: translateY(-4px);
+}
+
+.form-box h3 {
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+
+
+/* INPUTS */
+
+.form-box input,
+.form-box select,
+.form-box textarea,
+.team-create-box input,
+.team-create-box select {
+
   width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
+
+  padding: 14px;
+
+  margin-top: 14px;
+
+  border-radius: 12px;
+
+  border: 1px solid #d1d5db;
+
+  outline: none;
+
+  font-size: 15px;
+
+  background: white;
+
+  color: #111827;
 }
 
-textarea {
-  height: 80px;
+.form-box textarea {
+  min-height: 100px;
+  resize: none;
 }
 
-button {
-  margin-top: 10px;
-  padding: 10px 16px;
+
+
+/* BUTTONS */
+
+.form-box button,
+.team-create-box button,
+.complete-btn,
+.delete-btn {
+
+  margin-top: 18px;
+
+  padding: 13px;
+
   border: none;
-  border-radius: 8px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.form-box button,
+.team-create-box button,
+.complete-btn {
+
   background: #2563eb;
   color: white;
-  cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.9;
+.form-box button:hover,
+.team-create-box button:hover,
+.complete-btn:hover {
+
+  background: #1e40af;
 }
 
-.projects-grid {
+.delete-btn {
+  background: crimson;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #b00020;
+}
+
+
+
+/* PROJECT SECTION */
+
+.projects-section,
+.projects-grid,
+.tasks-grid,
+.member-grid {
+
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
-  gap: 20px;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(320px,1fr));
+
+  gap: 24px;
 }
+
+
+
+/* PROJECT CARD */
 
 .project-card {
   background: white;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+  border-radius: 22px;
+
+  padding: 26px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+  border-left: 6px solid #2563eb;
+
+  transition: 0.3s;
 }
 
-.task-item {
-  margin-top: 15px;
-  border-top: 1px solid #eee;
-  padding-top: 15px;
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.project-header h2 {
+  margin-bottom: 10px;
+}
+
+.project-header p {
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.project-count {
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+
+
+/* TEAM BADGES */
+
+.team-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.team-badge {
+  background: #dbeafe;
+  color: #1e40af;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+
+/* PROJECT STATS */
+
+.project-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.project-stats div {
+  text-align: center;
+}
+
+.project-stats h3 {
+  font-size: 28px;
+  color: #2563eb;
+}
+
+.project-stats span {
+  color: #6b7280;
+}
+
+/* TASK LIST */
+
+.task-list {
+  margin-top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+
+/* TASK CARD */
+
+.task-card {
+  background: #f9fafb;
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  border: 1px solid #e5e7eb;
+}
+
+.large-task-card {
+  background: white;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+}
+
+.task-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.pending {
-  background: orange;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+.task-top h3,
+.task-top h4 {
+  font-size: 20px;
 }
 
-.completed {
-  background: green;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+.task-details {
+  margin-top: 18px;
 }
 
-.task-buttons {
+.task-details p {
+  margin-bottom: 10px;
+  color: #374151;
+}
+
+
+
+/* TASK ACTIONS */
+
+.task-actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 18px;
 }
 
-.delete {
-  background: red;
+.task-actions button {
+  flex: 1;
 }
-.active {
-  color: #60a5fa;
+
+
+
+/* BADGES */
+
+.completed-badge {
+  background: #16a34a;
+
+  color: white;
+
+  padding: 7px 14px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
   font-weight: bold;
 }
 
-.project-detail {
-  margin-top: 30px;
+.pending-badge {
+  background: #f59e0b;
+
+  color: white;
+
+  padding: 7px 14px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+
+/* TEAM SECTION */
+
+.team-create-box {
   background: white;
-  padding: 20px;
-  border-radius: 12px;
+
+  padding: 24px;
+
+  border-radius: 22px;
+
+  display: flex;
+  gap: 16px;
+
+  margin-bottom: 30px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+}
+
+
+
+/* MEMBER CARD */
+
+.member-card {
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 26px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+  transition: 0.3s;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+}
+
+
+
+/* MEMBER HEADER */
+
+.member-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+
+/* AVATAR */
+
+.avatar {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1e40af
+    );
+
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 24px;
+  font-weight: bold;
+}
+
+
+
+/* MEMBER INFO */
+
+.member-header h3 {
+  margin-bottom: 6px;
+}
+
+.member-header p {
+  color: #6b7280;
+}
+
+
+
+/* MEMBER STATS */
+
+.member-stats {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 28px;
+}
+
+.member-stats div {
+  text-align: center;
+}
+
+.member-stats h2 {
+  color: #2563eb;
+  margin-bottom: 6px;
+}
+
+.member-stats span {
+  color: #6b7280;
+}
+
+
+
+/* EMPTY TEXT */
+
+.empty-text {
+  color: #9ca3af;
+  margin-top: 10px;
+}
+
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .team-create-box {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    flex-direction: column;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .forms,
+  .projects-grid,
+  .tasks-grid,
+  .member-grid,
+  .projects-section {
+
+    grid-template-columns: 1fr;
+  }
+
+  .top-cards {
+    grid-template-columns: 1fr;
+  }
+
 }
