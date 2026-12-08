@@ -9,9 +9,10 @@ services:
 
     volumes:
       - ./backend:/app
+      - /app/node_modules
 
-    environment:
-      - MONGO_URI=mongodb://admin:admin123@ac-ymgi3nz-shard-00-00.vcxgkvl.mongodb.net:27017,ac-ymgi3nz-shard-00-01.vcxgkvl.mongodb.net:27017,ac-ymgi3nz-shard-00-02.vcxgkvl.mongodb.net:27017/teamdb?ssl=true&replicaSet=atlas-13obd6-shard-0&authSource=admin&appName=team-management-db
+    env_file:
+      - ./backend/.env
 
   frontend:
     build: ./frontend
@@ -19,5 +20,5 @@ services:
       - "3000:3000"
 
     volumes:
-  - ./backend:/app
-  - /app/node_modules
+      - ./frontend:/app
+      - /app/node_modules

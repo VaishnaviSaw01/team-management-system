@@ -143,7 +143,7 @@ http://localhost:3000
 Example:
 
 ```env
-MONGO_URI=mongodb://admin:admin123@cluster.mongodb.net/teamdb
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster-host>/teamdb
 ```
 
 ---
