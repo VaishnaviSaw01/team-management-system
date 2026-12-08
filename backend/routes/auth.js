@@ -86,7 +86,7 @@ router.post("/login", async (req, res) => {
 
     jwt.sign(
       payload,
-      "secret123",
+      process.env.JWT_SECRET,
       { expiresIn: "7d" },
 
       (err, token) => {
